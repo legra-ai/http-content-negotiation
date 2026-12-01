@@ -19,6 +19,7 @@ jobs:
     needs: prepare
     uses: legra-ai/github-actions/.github/workflows/cargo-maintenance.yml@730dcab11d448cf4382e39794e36b4e5bdf32597
     with:
+      release-bump: patch
       breaking-change-bump: minor
       crate-name: http-content-negotiation
       kind: library
