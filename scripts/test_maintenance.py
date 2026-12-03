@@ -8,6 +8,19 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class MaintenancePolicyTests(unittest.TestCase):
+    def test_shared_policy_actions_are_grouped_without_changing_security_updates(self):
+        config = (ROOT / '.github/dependabot.yml').read_text()
+        _, actions = config.split('package-ecosystem: github-actions', 1)
+        self.assertRegex(
+            actions,
+            r'shared-policy-actions:\n        applies-to: version-updates\n'
+            r'        patterns: \["legra-ai/github-actions\*"\]\n'
+            r'      compatible-updates:\n        exclude-patterns: \["legra-ai/github-actions\*"\]',
+        )
+        self.assertIn('security-updates:\n        applies-to: security-updates\n'
+                      '        patterns: ["*"]', actions)
+        self.assertIn('prefix: "ci(deps)"', actions)
+
     def test_dependency_merger_has_a_separate_identity_and_requires_success(self):
         merge = (ROOT / '.github/workflows/dependabot-merge.yml').read_text()
         self.assertIn("if: github.event.workflow_run.conclusion == 'success'", merge)
