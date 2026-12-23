@@ -225,7 +225,7 @@ dependencies = [
 
 [[package]]
 name = "http-content-negotiation"
-version = "0.4.29"
+version = "0.4.30"
 dependencies = [
  "axum",
  "bytes",
